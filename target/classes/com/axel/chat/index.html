@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat cool</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1e1e2f;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            text-align: center;
+            background: #29293d;
+            margin: 0;
+            padding: 20px;
+        }
+        .inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: #2e2e40;
+        }
+        input, button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input {
+            width: 200px;
+        }
+        button {
+            background: #ff4d4d;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff3333;
+        }
+        #chat {
+            padding: 20px;
+            background: #1e1e2f;
+        }
+        .msg {
+            background: #333;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .msg b {
+            color: #4ecdc4;
+        }
+    </style>
+</head>
+<body>
+    <h2>Chat</h2>
+    <div class="inputs">
+        <input id="usuario" type="text" placeholder="tu-nombre">
+        <input id="mensaje" type="text" placeholder="Escribe tu mensaje">
+        <button onclick="enviar()">ENVIAR</button>
+    </div>
+    <div id="chat"></div>
+
+    <script>
+        function enviar() {
+            const usuario = document.getElementById("usuario").value.trim();
+            const mensaje = document.getElementById("mensaje").value.trim();
+            if (!usuario || !mensaje) return;
+            fetch(`/enviar?usuario=${encodeURIComponent(usuario)}&mensaje=${encodeURIComponent(mensaje)}`)
+                .then(() => {
+                    document.getElementById("mensaje").value = "";
+                });
+        }
+
+        function act() {
+            fetch("/mensaje")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("chat").innerHTML = data;
+                });
+        }
+
+        setInterval(act, 1000);
+    </script>
+</body>
+</html>
